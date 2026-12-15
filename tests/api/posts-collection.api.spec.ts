@@ -17,6 +17,7 @@ test("GET /posts returns a collection of posts", async ({ request }) => {
 
   expect(Array.isArray(posts)).toBe(true);
   expect(posts.length).toBeGreaterThan(0);
+  expect(posts).toHaveLength(100);
 
   for (const post of posts) {
     const isValidPost = validatePost(post);
