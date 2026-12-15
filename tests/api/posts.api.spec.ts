@@ -15,6 +15,9 @@ test("GET /posts/1 returns the expected post", async ({ request }) => {
 
   const post = await response.json();
 
+  expect(post.userId).toBe(1);
+  expect(post.id).toBe(1);
+
   const isValidPost = validatePost(post);
 
   expect(isValidPost, JSON.stringify(validatePost.errors)).toBe(true);
