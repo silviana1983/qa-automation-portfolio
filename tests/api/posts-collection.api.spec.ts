@@ -1,4 +1,9 @@
 import { test, expect } from "@playwright/test";
+import Ajv from "ajv";
+import { postSchema } from "./schemas/post.schema";
+
+const ajv = new Ajv();
+const validatePost = ajv.compile(postSchema);
 
 test("GET /posts returns a collection of posts", async ({ request }) => {
   const response = await request.get(
@@ -14,14 +19,8 @@ test("GET /posts returns a collection of posts", async ({ request }) => {
   expect(posts.length).toBeGreaterThan(0);
 
   for (const post of posts) {
-    expect(post).toMatchObject({
-      userId: expect.any(Number),
-      id: expect.any(Number),
-      title: expect.any(String),
-      body: expect.any(String),
-    });
+    const isValidPost = validatePost(post);
 
-    expect(post.title).not.toBe("");
-    expect(post.body).not.toBe("");
+    expect(isValidPost, JSON.stringify(validatePost.errors)).toBe(true);
   }
 });

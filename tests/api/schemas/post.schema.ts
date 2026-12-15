@@ -1,0 +1,11 @@
+export const postSchema = {
+  type: "object",
+  properties: {
+    userId: { type: "integer" },
+    id: { type: "integer" },
+    title: { type: "string", minLength: 1 },
+    body: { type: "string", minLength: 1 },
+  },
+  required: ["userId", "id", "title", "body"],
+  additionalProperties: false,
+};
