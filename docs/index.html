@@ -83,6 +83,37 @@
       </section>
 
       <section>
+        <h2>Test Architecture</h2>
+
+        <h3>Organized Test Specifications</h3>
+        <p>
+          Test cases are organized into dedicated specification files covering
+          authentication, inventory, shopping cart, and checkout workflows.
+        </p>
+
+        <h3>Reusable Test Logic</h3>
+        <p>
+          A shared login helper centralizes authentication interactions,
+          reducing duplication and improving maintainability across test
+          scenarios.
+        </p>
+
+        <h3>Cross-Browser Execution</h3>
+        <p>
+          Playwright projects are configured to execute tests across Chromium,
+          Firefox, and WebKit using desktop browser profiles.
+        </p>
+
+        <h3>Execution and Diagnostics</h3>
+        <p>
+          The framework supports parallel test execution locally, uses a single
+          worker in CI, and includes an HTML reporter, CI-specific retries, and
+          trace collection on the first retry to support test analysis and
+          troubleshooting.
+        </p>
+      </section>
+
+      <section>
         <h2>Framework Smoke Tests</h2>
 
         <p>
