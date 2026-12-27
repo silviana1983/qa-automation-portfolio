@@ -1,9 +1,8 @@
 import { test, expect } from "@playwright/test";
-import Ajv from "ajv";
+import { createSchemaValidator } from "./helpers/schema-validator";
 import { postSchema } from "./schemas/post.schema";
 
-const ajv = new Ajv();
-const validatePost = ajv.compile(postSchema);
+const validatePost = createSchemaValidator(postSchema);
 
 test("GET /posts returns a collection of posts", async ({ request }) => {
   const response = await request.get(
@@ -20,8 +19,8 @@ test("GET /posts returns a collection of posts", async ({ request }) => {
   expect(posts).toHaveLength(100);
 
   for (const post of posts) {
-    const isValidPost = validatePost(post);
+    const validation = validatePost(post);
 
-    expect(isValidPost, JSON.stringify(validatePost.errors)).toBe(true);
+    expect(validation.valid, validation.errors).toBe(true);
   }
 });

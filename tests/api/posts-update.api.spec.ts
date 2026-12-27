@@ -1,4 +1,8 @@
 import { test, expect } from "@playwright/test";
+import { createSchemaValidator } from "./helpers/schema-validator";
+import { postSchema } from "./schemas/post.schema";
+
+const validatePost = createSchemaValidator(postSchema);
 
 test("PUT /posts/1 updates an existing post", async ({ request }) => {
   const updatedPost = {
@@ -23,4 +27,7 @@ test("PUT /posts/1 updates an existing post", async ({ request }) => {
   expect(responseBody.title).toBe(updatedPost.title);
   expect(responseBody.userId).toBe(updatedPost.userId);
   expect(responseBody.body).toBe(updatedPost.body);
+  const validation = validatePost(responseBody);
+
+  expect(validation.valid, validation.errors).toBe(true);
 });

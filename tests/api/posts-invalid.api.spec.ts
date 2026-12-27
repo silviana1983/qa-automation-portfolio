@@ -20,5 +20,5 @@ test("POST /posts accepts an invalid payload", async ({ request }) => {
   expect(responseBody.userId).toBe(invalidPost.userId);
   expect(responseBody.title).toBe(invalidPost.title);
   expect(responseBody.body).toBe(invalidPost.body);
-  expect(Number.isInteger(responseBody.id)).toBe(true);
+  expect(Number.isInteger(responseBody.id) && responseBody.id > 0).toBe(true);
 });

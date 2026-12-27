@@ -1,9 +1,8 @@
 import { test, expect } from "@playwright/test";
-import Ajv from "ajv";
+import { createSchemaValidator } from "./helpers/schema-validator";
 import { postSchema } from "./schemas/post.schema";
 
-const ajv = new Ajv();
-const validatePost = ajv.compile(postSchema);
+const validatePost = createSchemaValidator(postSchema);
 
 test("POST /posts creates a new post", async ({ request }) => {
   const newPost = {
@@ -25,7 +24,8 @@ test("POST /posts creates a new post", async ({ request }) => {
   expect(createdPost.userId).toBe(newPost.userId);
   expect(createdPost.title).toBe(newPost.title);
   expect(createdPost.body).toBe(newPost.body);
-  const isValidPost = validatePost(createdPost);
 
-  expect(isValidPost, JSON.stringify(validatePost.errors)).toBe(true);
+  const validation = validatePost(createdPost);
+
+  expect(validation.valid, validation.errors).toBe(true);
 });
